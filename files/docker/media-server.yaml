@@ -273,7 +273,8 @@ services:
       - /config/tdarr/logs:/app/logs
       - /mnt/usb/movies:/movies
       - /mnt/usb/shows:/shows
-      - /dev/shm:/temp
+    tmpfs:
+      - /temp:size=16g,mode=1777
     devices:
       - /dev/dri:/dev/dri
     ports:
