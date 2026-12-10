@@ -158,7 +158,7 @@ services:
       - LOG_LEVEL=${LOG_LEVEL:-info}
       - LOG_HTML=${LOG_HTML:-false}
       - CAPTCHA_SOLVER=${CAPTCHA_SOLVER:-none}
-      - TZ=Europe/Londone
+      - TZ=Europe/London
     restart: no
     # network_mode: "service:gluetun"
 
