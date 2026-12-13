@@ -1,6 +1,6 @@
 services:
   app:
-    container_name: "Nginx_Proxy_Manager"
+    container_name: "nginx-proxy-manager"
     image: 'docker.io/jc21/nginx-proxy-manager:latest'
     restart: unless-stopped
     ports:
@@ -12,8 +12,8 @@ services:
       - /config/letsencrypt:/etc/letsencrypt
 
   uptime-kuma:
-    container_name: "Uptime_Kuma"
-    image: louislam/uptime-kuma:latest
+    container_name: "uptime-kuma"
+    image: louislam/uptime-kuma:2
     restart: unless-stopped
     volumes:
       - /config/uptime-kuma/data:/app/data
@@ -24,7 +24,7 @@ services:
     # Needed to manage via portainer
   portainer_agent:
     image: portainer/agent:latest
-    container_name: "Portainer_Agent"
+    container_name: "portainer-agent"
     restart: always
     ports:
       - "9001:9001"

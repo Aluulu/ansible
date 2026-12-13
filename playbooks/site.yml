@@ -9,3 +9,4 @@
 - import_playbook: docker.yml
 - import_playbook: docker-compose.yml
 - import_playbook: flathub.yml
+- import_playbook: update-and-reboot.yml
