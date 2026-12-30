@@ -53,23 +53,11 @@
         enabled: true
         state: started
 
-    - name: Add user to Docker group
-      ansible.builtin.user:
-        name: "{{ ansible_user }}"
-        groups: docker
-        append: true
-
     - name: Create Docker group
       ansible.builtin.group:
         name: docker_user
         gid: 2000
         state: present
-
-    - name: Add user to docker_user group
-      ansible.builtin.user:
-        name: "{{ ansible_user }}"
-        groups: docker_user
-        append: true
 
     - name: Create Docker service user
       ansible.builtin.user:
@@ -78,6 +66,18 @@
         group: docker_user
         system: true
         create_home: false
+
+    - name: Add user to Docker group
+      ansible.builtin.user:
+        name: "{{ ansible_user }}"
+        groups: docker
+        append: true
+
+    - name: Add user to docker_user group
+      ansible.builtin.user:
+        name: "{{ ansible_user }}"
+        groups: docker_user
+        append: true
 
     - name: Add Ansible user to Docker group
       ansible.builtin.user:
