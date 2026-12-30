@@ -47,7 +47,7 @@ services:
 
   bambuddy:
     image: ghcr.io/maziggy/bambuddy:latest
-    build: .
+    # build: .         ## Testing with build removed
     container_name: bambuddy
     # File ownership inside the data and logs volumes is normalised by the
     # entrypoint at startup (chowns to PUID:PGID and drops privileges via
