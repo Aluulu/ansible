@@ -1,0 +1,10 @@
+---
+collections:
+  # POSIX/Linux system administration
+  - name: ansible.posix
+
+  # Docker and Docker Compose management
+  - name: community.docker
+
+  # General Linux administration, Flatpak and other utilities
+  - name: community.general

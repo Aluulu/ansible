@@ -1,6 +1,6 @@
 ---
-- name: Configure Nami storage
-  hosts: nami
+- name: Configure Mipha storage
+  hosts: mipha
   become: true
 
   tasks:

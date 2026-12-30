@@ -10,6 +10,7 @@
         mode: '0644'
 
     - name: Start AdGuard
+      become: true
       community.docker.docker_compose_v2:
         project_src: "{{ ansible_facts['env']['HOME'] }}"
         files:
@@ -18,7 +19,7 @@
 
 
 - name: Deploy Media Server
-  hosts: nami
+  hosts: mipha
 
   tasks:
     - name: Copy Media Server Compose file
@@ -28,6 +29,7 @@
         mode: '0644'
 
     - name: Start Media Server
+      become: true
       community.docker.docker_compose_v2:
         project_src: "{{ ansible_facts['env']['HOME'] }}"
         files:
@@ -46,6 +48,7 @@
         mode: '0644'
 
     - name: Start Other Server
+      become: true
       community.docker.docker_compose_v2:
         project_src: "{{ ansible_facts['env']['HOME'] }}"
         files:
@@ -64,6 +67,7 @@
         mode: '0644'
 
     - name: Start Uptime Server
+      become: true
       community.docker.docker_compose_v2:
         project_src: "{{ ansible_facts['env']['HOME'] }}"
         files:
