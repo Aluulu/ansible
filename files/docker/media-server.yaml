@@ -138,6 +138,8 @@ services:
       - "host.docker.internal:host-gateway" # Optional - may be necessary for docker healthcheck to pass if running in host network mode
     devices:
       - /dev/dri/renderD128:/dev/dri/renderD128
+    tmpfs:
+      - /transcodes:size=16g,mode=1777
 
 
   watchtower:
