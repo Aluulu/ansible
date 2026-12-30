@@ -54,7 +54,7 @@
 
 
 - name: Deploy uptime Server
-  hosts: aerial
+  hosts: linkle
 
   tasks:
     - name: Copy Uptime Compose file
