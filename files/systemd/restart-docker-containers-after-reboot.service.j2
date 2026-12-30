@@ -1,0 +1,19 @@
+[Unit]
+Description=Run Docker Compose after a reboot
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+WorkingDirectory=/home/{{ ansible_user }}
+
+ExecStart=/usr/bin/docker compose up --detach
+ExecStop=/usr/bin/docker compose stop
+
+User={{ ansible_user }}
+Group={{ ansible_user }}
+
+[Install]
+WantedBy=multi-user.target

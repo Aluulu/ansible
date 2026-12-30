@@ -93,9 +93,9 @@
         group: docker_user
         mode: '0770'
 
-    - name: Copy Docker startup systemd service
-      ansible.builtin.copy:
-        src: "{{ playbook_dir }}/../files/systemd/restart-docker-containers-after-reboot.service"
+    - name: Install Docker startup systemd service
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../files/systemd/restart-docker-containers-after-reboot.service.j2"
         dest: /etc/systemd/system/restart-docker-containers-after-reboot.service
         owner: root
         group: root
