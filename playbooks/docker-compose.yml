@@ -73,3 +73,23 @@
         files:
           - compose.yaml
         state: present
+
+- name: Install Docker
+  hosts: servers
+  become: true
+
+  tasks:
+    - name: Install Docker startup systemd service
+      ansible.builtin.template:
+        src: "{{ playbook_dir }}/../files/systemd/restart-docker-containers-after-reboot.service.j2"
+        dest: /etc/systemd/system/restart-docker-containers-after-reboot.service
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Enable and start Docker startup service
+      ansible.builtin.systemd:
+        name: restart-docker-containers-after-reboot.service
+        daemon_reload: true
+        enabled: true
+        state: started
